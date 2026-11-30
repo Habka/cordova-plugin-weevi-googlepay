@@ -1,0 +1,11 @@
+{
+  "name": "cordova-plugin-weevi-googlepay",
+  "version": "1.0.0",
+  "description": "Google Pay API (isReadyToPay / loadPaymentData) for Weevi apps (WO-5441).",
+  "cordova": {
+    "id": "cordova-plugin-weevi-googlepay",
+    "platforms": ["android"]
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

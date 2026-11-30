@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WO-5441: Google Pay for the Android app. The web code builds the Google Pay request (same JSON as
+     pay.js on the website) and this plugin hands it to the Google Pay API (play-services-wallet). -->
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-weevi-googlepay" version="1.0.0">
+    <name>WeeviGooglePay</name>
+    <description>Google Pay API (isReadyToPay / loadPaymentData) for Weevi apps.</description>
+    <license>Proprietary</license>
+
+    <js-module name="WeeviGooglePay" src="www/googlepay.js">
+        <clobbers target="WeeviGooglePay" />
+    </js-module>
+
+    <platform name="android">
+        <preference name="PLAY_SERVICES_WALLET_VERSION" default="19.4.0" />
+
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="WeeviGooglePay">
+                <param name="android-package" value="com.weevi.googlepay.WeeviGooglePay" />
+            </feature>
+        </config-file>
+
+        <!-- Required by the Google Pay API. -->
+        <config-file parent="/manifest/application" target="AndroidManifest.xml">
+            <meta-data android:name="com.google.android.gms.wallet.api.enabled" android:value="true" />
+        </config-file>
+
+        <source-file src="src/android/WeeviGooglePay.java" target-dir="src/com/weevi/googlepay" />
+        <framework src="com.google.android.gms:play-services-wallet:$PLAY_SERVICES_WALLET_VERSION" />
+    </platform>
+</plugin>
